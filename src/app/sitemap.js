@@ -1,5 +1,7 @@
 import { getAllPosts } from "@/app/lib/blog";
 
+import { getAllRecipes } from "@/app/lib/recipes";
+
 const BASE_URL = "https://bayer.ooo";
 
 /**
@@ -17,6 +19,7 @@ export default function sitemap() {
   const now = new Date();
 
   const staticPages = [
+    { path: "/recipes", changeFrequency: "weekly", priority: 0.6 },
     {
       path: "",
       changeFrequency: "monthly",
@@ -61,5 +64,14 @@ export default function sitemap() {
     };
   });
 
-  return [...staticEntries, ...postEntries];
+  const recipeEntries = getAllRecipes().flatMap(recipe => {
+    const languages = Object.fromEntries(Object.entries(recipe.translations).map(([lang, item]) => [lang, `${BASE_URL}/recipes/${item.slug}`]));
+    return Object.values(recipe.translations).map(item => ({
+      url: `${BASE_URL}/recipes/${item.slug}`,
+      changeFrequency: "monthly", priority: 0.6,
+      alternates: { languages },
+      images: item.cover ? [new URL(item.cover, BASE_URL).href] : [],
+    }));
+  });
+  return [...staticEntries, ...postEntries, ...recipeEntries];
 }

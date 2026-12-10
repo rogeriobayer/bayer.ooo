@@ -1,5 +1,19 @@
 export const translations = {
   pt: {
+    "recipes.title": "Receitas",
+    "recipes.description": "Da minha cozinha, uma receita de cada vez.",
+    "recipes.empty": "O caderno de receitas ainda está vazio. Volte em breve.",
+    "recipes.all": "Todas as categorias",
+    "recipes.ingredients": "Ingredientes",
+    "recipes.instructions": "Modo de preparo",
+    "recipes.prepTime": "Preparo",
+    "recipes.cookTime": "Cozimento",
+    "recipes.totalTime": "Tempo total",
+    "recipes.servings": "Rendimento",
+    "recipes.back": "Todas as receitas",
+    "recipes.category": "Categoria",
+    "recipes.fallback": "Esta receita ainda não está disponível no idioma selecionado.",
+
     "apresentation.greeting": "Olá, sou o Rogério!",
     "apresentation.subtitle": "Desenvolvedor Full-Stack apaixonado por criar soluções inovadoras e experiências digitais excepcionais",
     "apresentation.cta.projects": "Ver projetos",
@@ -79,6 +93,20 @@ export const translations = {
   },
 
   en: {
+    "recipes.title": "Recipes",
+    "recipes.description": "From my kitchen, one recipe at a time.",
+    "recipes.empty": "The recipe notebook is still empty. Come back soon.",
+    "recipes.all": "All categories",
+    "recipes.ingredients": "Ingredients",
+    "recipes.instructions": "Method",
+    "recipes.prepTime": "Preparation",
+    "recipes.cookTime": "Cooking",
+    "recipes.totalTime": "Total time",
+    "recipes.servings": "Makes",
+    "recipes.back": "All recipes",
+    "recipes.category": "Category",
+    "recipes.fallback": "This recipe is not available in your selected language yet.",
+
     "apresentation.greeting": "Hello, I'm Rogério!",
     "apresentation.subtitle": "Full-Stack Developer passionate about creating innovative solutions and exceptional digital experiences",
     "apresentation.cta.projects": "View projects",
@@ -158,6 +186,20 @@ export const translations = {
   },
 
   fr: {
+    "recipes.title": "Recettes",
+    "recipes.description": "De ma cuisine, une recette à la fois.",
+    "recipes.empty": "Le carnet de recettes est encore vide. Revenez bientôt.",
+    "recipes.all": "Toutes les catégories",
+    "recipes.ingredients": "Ingrédients",
+    "recipes.instructions": "Préparation",
+    "recipes.prepTime": "Préparation",
+    "recipes.cookTime": "Cuisson",
+    "recipes.totalTime": "Temps total",
+    "recipes.servings": "Pour",
+    "recipes.back": "Toutes les recettes",
+    "recipes.category": "Catégorie",
+    "recipes.fallback": "Cette recette n’est pas encore disponible dans la langue sélectionnée.",
+
     "apresentation.greeting": "Bonjour, je m'appelle Rogerio!",
     "apresentation.subtitle": "Développeur Full-Stack passionné par la création de solutions innovantes et d'expériences numériques exceptionnelles",
     "apresentation.cta.projects": "Voir projets",

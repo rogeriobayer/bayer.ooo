@@ -28,3 +28,31 @@ updates after checking compatibility. Handle major migrations separately.
 Do not use `npm audit fix --force` to force a clean report: the observed audit
 suggested downgrading `@opennextjs/cloudflare` to 0.3.0 for one dependency chain.
 No advisories are allowlisted or hidden by this policy change.
+
+## Compatibility failures checked December 9, 2026
+
+At inspection, seven open Renovate PRs had all checks passing. Three had actual
+compatibility failures; the PR security audit remained advisory and green:
+
+- #302 (`js-yaml` 5): `gray-matter` called `safeLoad.bind` at module load, before
+  our custom engine could take effect. The content helper now parses YAML front
+  matter directly with `js-yaml.load`, and `gray-matter` is removed. Tests cover
+  YAML lists, dates, multiline values, BOM/CRLF, images and Markdown separators.
+- #301 (ESLint 10): `eslint-plugin-react` used removed rule context methods.
+  `@eslint/compat` now adapts the Next, React and Hooks rule plugins. The lint
+  rules still run; lint failures are not made advisory.
+- #300 (Vite React plugin 6): the plugin imported `vite/internal`, unavailable in
+  the independently pinned Vite 7. Renovate now groups Vite, its React plugin,
+  Vitest, UI and coverage packages across major/minor boundaries so compatible
+  toolchain updates are proposed together. The existing major Vite and plugin
+  branches should be replaced by this grouped update after the config lands.
+
+The seven green PRs were major updates, which intentionally still require a
+manual merge under the existing Renovate policy. Green checks do not mean that
+major updates automerge. No branch protection or quality checks were disabled.
+
+Validation for these changes also ran in an isolated checkout with js-yaml
+5.6.0, ESLint 10.16.0, @vitejs/plugin-react 6.3.1 and Vite 8.4.2: content tests,
+application tests with coverage, lint and a production build passed. The main
+checkout keeps its existing dependency versions apart from adding @eslint/compat
+and removing gray-matter; compatible major upgrades still arrive through Renovate.

@@ -1,0 +1,4 @@
+---
+title: Boulangerie
+slug: baking
+---

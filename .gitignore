@@ -52,3 +52,7 @@ node_modules/
 
 # auto-generated blog data
 /src/app/lib/blog-data.js
+
+# auto-generated recipe data and localized URL map
+/src/app/lib/recipes-data.js
+/src/app/lib/recipe-routes.js

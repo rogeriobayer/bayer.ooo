@@ -20,6 +20,49 @@ i18n:
   default_locale: pt
 
 collections:
+  - name: "recipe-categories"
+    label: "Categorias de receitas"
+    folder: "content/recipe-categories"
+    create: true
+    slug: "{{fields.slug}}"
+    i18n: true
+    fields:
+      - { label: "Nome", name: "title", widget: "string", i18n: true }
+      - { label: "Identificador", name: "slug", widget: "string", i18n: duplicate, pattern: ['^[a-z0-9]+(?:-[a-z0-9]+)*$', "Use letras minúsculas, números e hífens"] }
+
+  - name: "recipes"
+    label: "Receitas"
+    folder: "content/recipes"
+    create: true
+    identifier_field: "id"
+    slug: "{{fields.id}}"
+    i18n: true
+    media_folder: "/public/images/recipes"
+    public_folder: "/images/recipes"
+    fields:
+      - { label: "Identificador (igual em todos os idiomas)", name: "id", widget: "string", i18n: duplicate, pattern: ['^[a-z0-9]+(?:-[a-z0-9]+)*$', "Use letras minúsculas, números e hífens"] }
+      - { label: "Título", name: "title", widget: "string", i18n: true }
+      - { label: "Slug neste idioma", name: "slug", widget: "string", i18n: true, pattern: ['^[a-z0-9]+(?:-[a-z0-9]+)*$', "Use um slug único por idioma"] }
+      - { label: "Rascunho", name: "draft", widget: "boolean", default: true, i18n: duplicate }
+      - { label: "Resumo", name: "excerpt", widget: "text", i18n: true }
+      - { label: "Autor", name: "author", widget: "string", default: "Rogério Bayer", i18n: duplicate }
+      - { label: "Preparo (minutos)", name: "prepTime", widget: "number", value_type: "int", min: 0, i18n: duplicate }
+      - { label: "Cozimento (minutos)", name: "cookTime", widget: "number", value_type: "int", min: 0, default: 0, i18n: duplicate }
+      - { label: "Rendimento", name: "servings", widget: "string", i18n: true, hint: "Ex.: 4 porções ou 1 pão" }
+      - label: "Categorias"
+        name: "categories"
+        widget: "relation"
+        collection: "recipe-categories"
+        search_fields: ["title", "slug"]
+        value_field: "slug"
+        display_fields: ["title"]
+        multiple: true
+        i18n: duplicate
+      - { label: "Capa", name: "cover", widget: "image", required: false, i18n: duplicate }
+      - { label: "Descrição da imagem", name: "coverAlt", widget: "string", required: false, i18n: true }
+      - { label: "Ingredientes (um por linha, incluindo quantidade)", name: "ingredients", widget: "list", min: 1, i18n: true }
+      - { label: "Modo de preparo", name: "body", widget: "markdown", i18n: true, hint: "Use listas numeradas e insira imagens entre as etapas." }
+
   - name: "blog"
     label: "Blog"
     folder: "content/blog"

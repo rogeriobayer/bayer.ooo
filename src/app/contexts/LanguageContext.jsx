@@ -1,6 +1,6 @@
 "use client";
 
-import React, { createContext, useContext, useEffect, useState } from 'react';
+import React, { createContext, useContext, useEffect, useState, useCallback } from 'react';
 
 const LanguageContext = createContext();
 
@@ -28,7 +28,7 @@ export const LanguageProvider = ({ children, initialLanguage = 'en' }) => {
     }
   }, []);
 
-  const changeLanguage = (newLanguage) => {
+  const changeLanguage = useCallback((newLanguage) => {
     setCurrentLanguage(newLanguage);
     try {
       localStorage.setItem('language', newLanguage);
@@ -36,7 +36,7 @@ export const LanguageProvider = ({ children, initialLanguage = 'en' }) => {
       // localStorage not available
     }
     document.documentElement.lang = newLanguage;
-  };
+  }, []);
 
   return (
     <LanguageContext value={{ currentLanguage, changeLanguage }}>
