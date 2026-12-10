@@ -63,13 +63,13 @@
     "@babel/core": "^7.29.6",
     "form-data": "^4.0.6",
     "js-yaml": "^4.3.2",
-    "flatted": "3.4.4",
+    "flatted": "3.6.1",
     "postcss": "^8.5.28",
     "sharp": "^0.35.5",
     "vite": "^7.3.7",
     "ws": "^8.21.0",
     "@node-minify/core": {
-      "glob": "^10.5.0"
+      "glob": "^14.0.6"
     }
   }
 }
