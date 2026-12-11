@@ -207,3 +207,7 @@
 .recipe-body ul { list-style: disc; padding-left: 1.5rem; }
 .recipe-body img { display: block; max-width: 100%; height: auto; border-radius: .75rem; margin-block: 1.5rem; }
 .recipe-body a { text-decoration: underline; text-underline-offset: .2em; }
+.ingredient-text a { text-decoration: underline; text-underline-offset: .2em; overflow-wrap: anywhere; }
+.recipe-body table { width: 100%; border-collapse: collapse; font-size: .875rem; }
+.recipe-body th, .recipe-body td { padding: .75rem; text-align: left; border-bottom: 1px solid var(--color-base-300); }
+.recipe-body th { font-weight: 600; }

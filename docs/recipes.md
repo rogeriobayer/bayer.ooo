@@ -66,13 +66,47 @@ ingredients:
 This is a format example, not a tested recipe. Supply complete instructions and
 upload the referenced image before publishing. Add corresponding `.pt.md` and
 `.fr.md` files using the same ID and their own titles, slugs, ingredients and
-instructions. Times are integer minutes and include active preparation and
+instructions. Times, when known, are nonnegative integer minutes and include active preparation and
 cooking; describe resting/proofing separately in the instructions. Set
 `draft: false` to publish each document. The CMS duplicates this setting across
 translations when editing it. Drafts are excluded from routes, the index and
-sitemap. No example recipes are published by this change.
+sitemap. The first published recipe is French Bread – Bread Machine, with three localized documents and photos in `public/images/recipes/french-bread/`.
 
 `npm run build:data` generates recipe data and a small URL map for the language
 selector. These are build outputs, just like blog data. Builds validate required
 fields, category references and URL uniqueness. `npm run test:content` exercises
 the YAML parser and content model without starting Next.js.
+
+## Nutrition facts
+
+The optional `nutrition` object contains amounts **per serving**. `servingLabel`
+(e.g. `1 slice`), `servingsPerLoaf` and `calories` are required. Use the optional
+`servingNote` for a fraction such as `1/14 of loaf`; `servingSize` is optional and
+must only contain a known weight in grams. Do not infer the slice weight from a
+bread machine's loaf-size setting. Omit `prepTime`/`cookTime` when the machine's
+duration is unknown and describe the timing with `timeNote` instead.
+
+Nutrient amounts are numbers: `fat`, `saturatedFat`, `transFat`, `carbohydrate`,
+`fibre`, `sugars`, `protein` use grams; `cholesterol`, `sodium`, `potassium`,
+`calcium`, `iron` use milligrams. Omit unknown values; zero is a real value.
+`dailyValues` stores author-provided Canadian daily-value percentages by nutrient
+key. Percentages are displayed as supplied and are never computed by the renderer.
+Set `estimated: true` to display the estimate note.
+
+`portions` is an optional list of `{ label, values }` objects. Use it to preserve
+explicit rounded estimates for each portion, such as 1 slice, 2 slices and an
+entire loaf. In the first recipe, 2 slices have 9.1 g protein and the loaf has
+64 g, independently of the rounded 4.6 g per slice. The renderer must not replace
+these supplied amounts by multiplication. When `portions` is omitted, the table
+scales per-serving amounts to 100 g (only if a weight is known) and the entire loaf.
+
+`ingredientCalories` optionally lists `{ ingredient, calories }`, with translated
+ingredient names and kcal values for the entire recipe. `ingredientNote` inside
+`nutrition` explains any approximation. The supplied ingredient estimates for the
+bread total 1,762 kcal, while its supplied loaf estimate is 1,780 kcal; both are
+retained as estimates. Nutrition values change if the ingredients are substituted.
+The root `ingredientNote` supports Markdown links and substitution guidance.
+
+The same optional nutrition data is also rendered into Recipe JSON-LD using
+[Schema.org NutritionInformation](https://schema.org/NutritionInformation).
+Missing durations and nutrient amounts are omitted from structured data.

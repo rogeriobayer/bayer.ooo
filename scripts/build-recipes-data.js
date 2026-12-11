@@ -1,6 +1,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const matter = require('./front-matter');
+const nutritionFields = require('../src/app/lib/nutrition-fields.json');
 const LOCALES = ['en', 'pt', 'fr'];
 const slugPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
@@ -35,7 +36,49 @@ function buildRecipesData(root = process.cwd()) {
   const categoryIds = new Set(categories.map(category => category.id));
   const recipes = readCollection(root, 'recipes', (entry, file) => {
     for (const field of ['prepTime', 'cookTime']) {
-      if (!Number.isInteger(entry[field]) || entry[field] < 0) throw new Error(`${file}: ${field} must be minutes >= 0`);
+      if (entry[field] != null && (!Number.isInteger(entry[field]) || entry[field] < 0)) throw new Error(`${file}: ${field} must be minutes >= 0`);
+    }
+    if (entry.nutrition != null) {
+      const nutrition = entry.nutrition;
+      const invalid = reason => { throw new Error(`${file}: invalid nutrition: ${reason}`); };
+      if (typeof nutrition !== 'object' || Array.isArray(nutrition)) invalid('expected an object');
+      if (typeof nutrition.servingLabel !== 'string' || !nutrition.servingLabel.trim()) invalid('servingLabel is required');
+      for (const key of ['servingSize', 'servingsPerLoaf']) {
+        if (key === 'servingSize' && nutrition[key] == null) continue;
+        if (!Number.isFinite(nutrition[key]) || nutrition[key] <= 0) invalid(`${key} must be greater than zero`);
+      }
+      if (nutrition.calories == null) invalid('calories are required');
+      for (const key of Object.keys(nutritionFields)) {
+        if (nutrition[key] != null && (!Number.isFinite(nutrition[key]) || nutrition[key] < 0)) invalid(`${key} must be a nonnegative number`);
+      }
+      for (const key of ['servingNote', 'ingredientNote']) {
+        if (nutrition[key] != null && typeof nutrition[key] !== 'string') invalid(`${key} must be text`);
+      }
+      if (nutrition.portions != null) {
+        if (!Array.isArray(nutrition.portions) || nutrition.portions.length < 1) invalid('portions must be a nonempty list');
+        for (const portion of nutrition.portions) {
+          if (typeof portion.label !== 'string' || !portion.label.trim()) invalid('each portion needs a label');
+          if (!portion.values || typeof portion.values !== 'object' || Array.isArray(portion.values)) invalid('each portion needs nutrient values');
+          for (const [key, value] of Object.entries(portion.values)) {
+            if (value == null) continue;
+            if (!Object.hasOwn(nutritionFields, key) || !Number.isFinite(value) || value < 0) invalid(`invalid portion value for ${key}`);
+          }
+        }
+      }
+      if (nutrition.ingredientCalories != null) {
+        if (!Array.isArray(nutrition.ingredientCalories)) invalid('ingredientCalories must be a list');
+        for (const item of nutrition.ingredientCalories) {
+          if (typeof item.ingredient !== 'string' || !item.ingredient.trim() || !Number.isFinite(item.calories) || item.calories < 0) invalid('ingredient calorie entries need a label and nonnegative calories');
+        }
+      }
+      if (nutrition.estimated != null && typeof nutrition.estimated !== 'boolean') invalid('estimated must be a boolean');
+      if (nutrition.dailyValues != null) {
+        if (typeof nutrition.dailyValues !== 'object' || Array.isArray(nutrition.dailyValues)) invalid('dailyValues must be an object');
+        for (const [key, value] of Object.entries(nutrition.dailyValues)) {
+          if (value == null) continue;
+          if (!Object.hasOwn(nutritionFields, key) || !Number.isFinite(nutrition[key]) || !Number.isFinite(value) || value < 0) invalid(`daily value for ${key} must refer to a nutrient with a nonnegative amount and percentage`);
+        }
+      }
     }
     if (!entry.servings?.trim() || !entry.content.trim()) throw new Error(`${file}: servings and instructions are required`);
     if (!Array.isArray(entry.ingredients) || !entry.ingredients.length || entry.ingredients.some(item => typeof item !== 'string' || !item.trim())) throw new Error(`${file}: ingredients are required`);

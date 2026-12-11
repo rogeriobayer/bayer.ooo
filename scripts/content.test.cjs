@@ -64,3 +64,25 @@ test('CMS has distinct collections and localized recipe URLs', () => {
   assert.equal(recipes.fields.find(field => field.name === 'categories').collection, 'recipe-categories');
   assert.equal(recipes.fields.find(field => field.name === 'body').widget, 'markdown');
 });
+
+test('nutrition preserves explicit portion estimates and accepts unknown machine durations', t => {
+  const { root, write } = fixture(t);
+  const nutrition = { servingLabel: '1 slice', servingNote: '1/14 of loaf', servingsPerLoaf: 14, calories: 127, protein: 4.6, transFat: 0, dailyValues: { transFat: 0 }, portions: [{ label: 'Entire loaf', values: { calories: 1780, protein: 64 } }] };
+  write('recipes', 'bread.en.md', { ...recipe, prepTime: null, cookTime: null, nutrition });
+  const entry = buildRecipesData(root).recipes[0].translations.en;
+  assert.equal(entry.nutrition.portions[0].values.protein, 64);
+  assert.equal(entry.nutrition.dailyValues.transFat, 0);
+  assert.equal(entry.prepTime, null);
+  assert.equal(entry.nutrition.servingSize, undefined);
+  for (const bad of [
+    { ...nutrition, servingsPerLoaf: 0 },
+    { ...nutrition, servingSize: 0 },
+    { ...nutrition, protein: -1 },
+    { ...nutrition, dailyValues: { sodium: 11 } },
+    { ...nutrition, portions: [{ label: 'Loaf', values: { protein: '64 g' } }] },
+    { ...nutrition, ingredientCalories: [{ ingredient: 'Flour', calories: -2 }] },
+  ]) {
+    write('recipes', 'bread.en.md', { ...recipe, nutrition: bad });
+    assert.throws(() => buildRecipesData(root), /invalid nutrition/);
+  }
+});

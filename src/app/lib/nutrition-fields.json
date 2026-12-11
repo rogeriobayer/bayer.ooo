@@ -1,0 +1,15 @@
+{
+  "calories": { "unit": "kcal", "schema": "calories" },
+  "fat": { "unit": "g", "schema": "fatContent", "strong": true },
+  "saturatedFat": { "unit": "g", "schema": "saturatedFatContent", "indent": true },
+  "transFat": { "unit": "g", "schema": "transFatContent", "indent": true },
+  "carbohydrate": { "unit": "g", "schema": "carbohydrateContent", "strong": true },
+  "fibre": { "unit": "g", "schema": "fiberContent", "indent": true },
+  "sugars": { "unit": "g", "schema": "sugarContent", "indent": true },
+  "protein": { "unit": "g", "schema": "proteinContent", "strong": true },
+  "cholesterol": { "unit": "mg", "schema": "cholesterolContent" },
+  "sodium": { "unit": "mg", "schema": "sodiumContent", "strong": true },
+  "potassium": { "unit": "mg" },
+  "calcium": { "unit": "mg" },
+  "iron": { "unit": "mg" }
+}

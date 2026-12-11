@@ -1,3 +1,5 @@
+import { nutritionToJsonLd } from '@/app/lib/nutrition';
+import { getRecipeTotalTime } from '@/app/lib/recipe-content';
 import { notFound } from 'next/navigation';
 import Header from '@/app/components/Header';
 import Footer from '@/app/components/Footer';
@@ -36,8 +38,11 @@ export default async function RecipePage({ params }) {
     description: item.excerpt, inLanguage: item.lang,
     image: item.cover ? [new URL(item.cover, 'https://bayer.ooo').href] : undefined,
     author: { '@type': 'Person', name: item.author || 'Rogério Bayer' },
-    prepTime: `PT${item.prepTime}M`, cookTime: `PT${item.cookTime}M`,
-    totalTime: `PT${item.prepTime + item.cookTime}M`, recipeYield: item.servings,
+    prepTime: typeof item.prepTime === 'number' ? `PT${item.prepTime}M` : undefined,
+    cookTime: typeof item.cookTime === 'number' ? `PT${item.cookTime}M` : undefined,
+    totalTime: getRecipeTotalTime(item) !== null ? `PT${getRecipeTotalTime(item)}M` : undefined,
+    recipeYield: item.servings,
+    nutrition: nutritionToJsonLd(item.nutrition),
     recipeIngredient: item.ingredients, recipeInstructions: item.content,
     recipeCategory: item.categories,
   };
