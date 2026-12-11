@@ -4,6 +4,9 @@ import Footer from '@/app/components/Footer';
 import RecipeArticle from '@/app/components/Recipes/RecipeArticle';
 import { getRecipeBySlug, getAllRecipeSlugs, getRecipeCategories } from '@/app/lib/recipes';
 
+// Recipes are published at build time; unknown slugs must not enter runtime generation.
+export const dynamicParams = false;
+
 export function generateStaticParams() { return getAllRecipeSlugs(); }
 
 function findTranslation(slug) {
