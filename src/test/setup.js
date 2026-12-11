@@ -21,3 +21,8 @@ vi.mock('@/app/contexts/LanguageContext', () => ({
     changeLanguage: mockChangeLanguage,
   }),
 }));
+
+vi.mock('next/navigation', () => ({
+  usePathname: () => '/',
+  useRouter: () => ({ push: vi.fn(), replace: vi.fn() }),
+}));

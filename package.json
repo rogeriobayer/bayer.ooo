@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "build:data": "node scripts/build-cms-data.js && node scripts/build-blog-data.js && node scripts/build-agent-content.js",
+    "build:data": "node scripts/build-cms-data.js && node scripts/build-blog-data.js && node scripts/build-recipes-data.js && node scripts/build-agent-content.js",
     "predev": "npm run build:data",
     "dev": "next dev -p 3001",
     "prebuild": "npm run build:data",
@@ -15,18 +15,18 @@
     "pretest:run": "npm run build:data",
     "test:run": "vitest run",
     "test:ui": "vitest --ui",
-    "test:coverage": "vitest run --coverage",
+    "test:coverage": "npm run build:data && npm run test:content && vitest run --coverage",
     "test:e2e": "playwright test",
     "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
     "deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
     "cf-typegen": "wrangler types --env-interface CloudflareEnv cloudflare-env.d.ts",
-    "security:audit": "audit-ci --config audit-ci.json"
+    "security:audit": "audit-ci --config audit-ci.json",
+    "test:content": "node --test scripts/*.test.cjs"
   },
   "dependencies": {
     "@fontsource/stack-sans-notch": "^5.3.0",
     "@fontsource/stack-sans-text": "^5.3.0",
     "daisyui": "^5.7.46",
-    "gray-matter": "^4.0.3",
     "js-yaml": "^4.3.2",
     "motion": "^13.4.4",
     "next": "^16.4.2",
@@ -36,6 +36,7 @@
     "remark-gfm": "^4.0.1"
   },
   "devDependencies": {
+    "@eslint/compat": "^2.1.1",
     "@opennextjs/cloudflare": "^1.20.13",
     "@playwright/test": "^1.63.0",
     "@tailwindcss/postcss": "^4.3.3",
@@ -61,9 +62,6 @@
   "overrides": {
     "@babel/core": "^7.29.6",
     "form-data": "^4.0.6",
-    "gray-matter": {
-      "js-yaml": "^4.3.2"
-    },
     "js-yaml": "^4.3.2",
     "flatted": "3.6.1",
     "postcss": "^8.5.28",

@@ -2,6 +2,7 @@
 
 import { motion } from "motion/react";
 import Image from "next/image";
+import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useTranslation } from "../hooks/useTranslation";
 import {
@@ -17,7 +18,7 @@ const Footer = () => {
     const { t } = useTranslation();
     const pathname = usePathname();
     const currentYear = new Date().getFullYear();
-    const isBlogPage = pathname?.startsWith('/blog') || pathname?.startsWith('/extensions');
+    const isBlogPage = pathname?.startsWith('/blog') || pathname?.startsWith('/extensions') || pathname?.startsWith('/recipes');
 
     return (
         <motion.footer
@@ -85,6 +86,12 @@ const Footer = () => {
                         </motion.a>
                     </div>
                 )}
+
+                <nav aria-label={t("recipes.title")} className="flex justify-center mb-6">
+                    <Link href="/recipes" className="text-sm text-muted hover:text-base-content transition-colors underline underline-offset-4">
+                        {t("recipes.title")}
+                    </Link>
+                </nav>
 
                 <div className="flex justify-center gap-4 mb-10">
                     {socialLinks.map((link, index) => (

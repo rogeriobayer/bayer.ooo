@@ -1,3 +1,4 @@
+import { fixupPluginRules } from "@eslint/compat";
 import { dirname } from "path";
 import { fileURLToPath } from "url";
 import nextPlugin from "@next/eslint-plugin-next";
@@ -13,9 +14,9 @@ const eslintConfig = [
     {
         files: ["**/*.{js,jsx,mjs}"],
         plugins: {
-            "@next/next": nextPlugin,
-            "react": reactPlugin,
-            "react-hooks": hooksPlugin,
+            "@next/next": fixupPluginRules(nextPlugin),
+            "react": fixupPluginRules(reactPlugin),
+            "react-hooks": fixupPluginRules(hooksPlugin),
         },
         languageOptions: {
             ecmaVersion: "latest",

@@ -58,6 +58,19 @@
         "postcss"
       ],
       "groupName": "CSS/Styling"
+    },
+    {
+      "description": "Keep Vite, its React plugin and Vitest compatible in the same PR, including major upgrades",
+      "matchPackageNames": [
+        "vite",
+        "@vitejs/plugin-react",
+        "vitest",
+        "@vitest/ui",
+        "@vitest/coverage-v8"
+      ],
+      "groupName": "Vite and Vitest",
+      "separateMajorMinor": false,
+      "separateMinorPatch": false
     }
   ],
   "prConcurrentLimit": 20,
