@@ -51,7 +51,7 @@ describe('LanguageSelector Component', () => {
     render(<LanguageSelector />);
 
     expect(screen.getByText('🇧🇷')).toBeInTheDocument();
-    expect(screen.getByText('🇺🇸')).toBeInTheDocument();
+    expect(screen.getByText('🇨🇦')).toBeInTheDocument();
     expect(screen.getByText('🇫🇷')).toBeInTheDocument();
     expect(screen.queryByText('PT')).not.toBeInTheDocument();
     expect(screen.queryByText('EN')).not.toBeInTheDocument();

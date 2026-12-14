@@ -4,7 +4,7 @@
 export const careerData = {
   "pt": {
     "position": {
-      "name": "Engenheiro Full Stack",
+      "name": "Desenvolvedor Full Stack",
       "companyCode": "intercap",
       "startDate": "2026-11-01",
       "framework": "next"
@@ -47,7 +47,7 @@ export const careerData = {
     },
     "history": [
       {
-        "position": "Engenheiro Full Stack",
+        "position": "Desenvolvedor Full Stack",
         "companyCode": "intercap",
         "startDate": "11/2026",
         "endDate": null,

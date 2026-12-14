@@ -5,7 +5,7 @@ import { recipeRoutes } from "@/app/lib/recipe-routes";
 import { useLanguage } from '../contexts/LanguageContext';
 
 const languages = [
-  { code: 'en', flag: '🇺🇸' },
+  { code: 'en', flag: '🇨🇦' },
   { code: 'pt', flag: '🇧🇷' },
   { code: 'fr', flag: '🇫🇷' }
 ];
