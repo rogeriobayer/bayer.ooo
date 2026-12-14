@@ -3,7 +3,7 @@ id: french-bread-bread-machine
 title: Pain français à la machine à pain
 slug: pain-francais-machine-a-pain
 excerpt: Un pain à croûte foncée préparé à la machine, avec farine tout usage, farine de blé entier, œufs et lait de soja en poudre.
-servings: 1 pain (réglage de 900 g)
+servings: 1 pain
 coverAlt: Pain doré préparé à la machine refroidissant sur une assiette
 timeNote: Prévoyez 5 à 10 minutes pour la préfermentation. La durée complète du programme Pain français dépend de votre machine; laissez refroidir le pain avant de le trancher.
 ingredients:
@@ -70,25 +70,7 @@ nutrition:
         fibre: 25
         sugars: 15.4
         sodium: 3680
-  ingredientCalories:
-    - ingredient: Farine tout usage (250 g)
-      calories: 910
-    - ingredient: Farine de blé entier (120 g)
-      calories: 408
-    - ingredient: Huile d’olive
-      calories: 179
-    - ingredient: 2 œufs
-      calories: 144
-    - ingredient: Sucre
-      calories: 50
-    - ingredient: Lait de soja en poudre Bulk Barn
-      calories: 48
-    - ingredient: Levure
-      calories: 23
-    - ingredient: Sel et eau
-      calories: 0
-  ingredientNote: Les estimations par ingrédient totalisent 1 762 kcal; le total estimé du pain est de 1 780 kcal. Les valeurs sont approximatives.
-ingredientNote: Cette recette utilise du [lait de soja en poudre Bulk Barn](https://www.bulkbarn.ca/en/Products/All/Soy-Milk-Powder-1229). Bulk Barn est un détaillant canadien; consultez son [localisateur de magasins](https://www.bulkbarn.ca/store_selector/en/). Si vous êtes aux États-Unis ou ailleurs et ne trouvez pas ce produit, utilisez un lait de soja en poudre comparable ou une autre poudre riche en protéines adaptée à la boulangerie. Les substituts absorbent l’eau différemment; surveillez la consistance de la pâte. Les estimations nutritionnelles concernent les ingrédients indiqués.
+ingredientNote: Cette recette utilise du [lait de soja en poudre Bulk Barn](https://www.bulkbarn.ca/en/Products/All/Soy-Milk-Powder-1229). Bulk Barn est un détaillant canadien; consultez son [localisateur de magasins](https://www.bulkbarn.ca/store_selector/en/). Si vous êtes aux États-Unis ou ailleurs et ne trouvez pas ce produit, utilisez un lait de soja en poudre comparable ou une autre poudre riche en protéines adaptée à la boulangerie.
 ---
 
 ## 1. Préparez le mélange de préfermentation
@@ -111,6 +93,8 @@ Ajoutez les ingrédients dans la cuve dans l’ordre suivant :
 
 ![Un petit morceau de pâte à pain étiré entre les doigts pendant le pétrissage](/images/recipes/french-bread/dough.webp)
 
+Recherchez une pâte souple et élastique, légèrement collante au toucher, qui s’étire entre les doigts. C’est la consistance souhaitée pendant le pétrissage pour un pain bien levé.
+
 ## 3. Réglez la machine à pain
 
 | Réglage | Sélection |
@@ -124,5 +108,3 @@ Ajoutez les ingrédients dans la cuve dans l’ordre suivant :
 Démarrez la machine à pain. À la fin du programme, retirez le pain de la cuve et laissez-le refroidir sur une grille avant de le trancher.
 
 ![Le pain tranché montrant sa mie et sa croûte foncée](/images/recipes/french-bread/sliced.webp)
-
-**Remarque :** Le repos de 5 à 10 minutes et l’ajout du sucre au mélange de préfermentation sont des recommandations de préparation. Les quantités et les réglages ci-dessus correspondent à cette version de la recette.

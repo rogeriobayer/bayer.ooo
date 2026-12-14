@@ -1,7 +1,7 @@
 # Recipes
 
 Recipes live at `/recipes`, linked only from the footer. The index follows the
-blog's typography, theme and language controls, with a category filter. Individual
+blog's typography, theme and language controls, with category filter chips. Recipe cards omit yield and loaf-size labels. Individual
 recipes have ingredients, preparation/cooking/total times, yield, a cover and
 Markdown instructions with inline images. Blog posts and recipe content are
 independent collections.
@@ -70,7 +70,7 @@ instructions. Times, when known, are nonnegative integer minutes and include act
 cooking; describe resting/proofing separately in the instructions. Set
 `draft: false` to publish each document. The CMS duplicates this setting across
 translations when editing it. Drafts are excluded from routes, the index and
-sitemap. The first published recipe is French Bread – Bread Machine, with three localized documents and photos in `public/images/recipes/french-bread/`.
+sitemap. Published recipes include French Bread – Bread Machine and Rustic Bread, each with English, Portuguese and French documents. Photos live in `public/images/recipes/french-bread/` and `public/images/recipes/rustic-bread/`.
 
 `npm run build:data` generates recipe data and a small URL map for the language
 selector. These are build outputs, just like blog data. Builds validate required
@@ -91,20 +91,18 @@ Nutrient amounts are numbers: `fat`, `saturatedFat`, `transFat`, `carbohydrate`,
 `calcium`, `iron` use milligrams. Omit unknown values; zero is a real value.
 `dailyValues` stores author-provided Canadian daily-value percentages by nutrient
 key. Percentages are displayed as supplied and are never computed by the renderer.
-Set `estimated: true` to display the estimate note.
+`estimated` may record the source of the values; estimate notes are not displayed.
 
 `portions` is an optional list of `{ label, values }` objects. Use it to preserve
 explicit rounded estimates for each portion, such as 1 slice, 2 slices and an
-entire loaf. In the first recipe, 2 slices have 9.1 g protein and the loaf has
+entire loaf. In the bread-machine recipe, 2 slices have 9.1 g protein and the loaf has
 64 g, independently of the rounded 4.6 g per slice. The renderer must not replace
 these supplied amounts by multiplication. When `portions` is omitted, the table
 scales per-serving amounts to 100 g (only if a weight is known) and the entire loaf.
 
 `ingredientCalories` optionally lists `{ ingredient, calories }`, with translated
 ingredient names and kcal values for the entire recipe. `ingredientNote` inside
-`nutrition` explains any approximation. The supplied ingredient estimates for the
-bread total 1,762 kcal, while its supplied loaf estimate is 1,780 kcal; both are
-retained as estimates. Nutrition values change if the ingredients are substituted.
+`nutrition` explains any approximation. The published bread-machine recipe omits the ingredient calorie breakdown.
 The root `ingredientNote` supports Markdown links and substitution guidance.
 
 The same optional nutrition data is also rendered into Recipe JSON-LD using

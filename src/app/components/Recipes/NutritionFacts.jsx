@@ -23,7 +23,7 @@ export default function NutritionFacts({ nutrition, lang = 'en' }) {
         <dt className={field.strong ? 'font-bold' : ''}>{t(key)} <span className="tabular-nums whitespace-nowrap">{format(nutrition[key])} {field.unit}</span></dt>
         <dd className="font-bold tabular-nums">{typeof nutrition.dailyValues?.[key] === 'number' ? `${format(nutrition.dailyValues[key])}%` : null}</dd>
       </div>)}</dl>
-      <p className="border-t-4 border-current pt-3 mt-1 text-xs leading-relaxed">*{t('reference')}{nutrition.estimated && <> {t('estimated')}</>}</p>
+      <p className="border-t-4 border-current pt-3 mt-1 text-xs leading-relaxed">*{t('reference')}</p>
     </div>
     <div>
       <h3 id="nutrition-portions" className="text-xl font-heading text-base-content mb-4">{t('portions')}</h3>
@@ -40,7 +40,6 @@ export default function NutritionFacts({ nutrition, lang = 'en' }) {
           </tr>)}</tbody>
         </table>
       </div>
-      {nutrition.estimated && <p className="text-xs text-muted mt-3">{t('estimated')}</p>}
     </div>
     {nutrition.ingredientCalories?.length > 0 && <div>
       <h3 className="text-xl font-heading text-base-content mb-4">{t('byIngredient')}</h3>
