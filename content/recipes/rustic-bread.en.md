@@ -1,6 +1,6 @@
 ---
 id: rustic-bread
-title: Rustic Bread
+title: Rustic Bread - Ciabatta style
 slug: rustic-bread
 excerpt: Golden, crispy bread made with a soft, sticky dough and a few rounds of stretching and folding.
 servings: 2 loaves
@@ -18,6 +18,58 @@ draft: false
 author: Rogério Bayer
 categories:
   - baking
+nutrition:
+  servingLabel: 1 slice
+  servingNote: 1/14 of one loaf
+  servingsPerLoaf: 14
+  estimated: true
+  calories: 85
+  protein: 2.7
+  carbohydrate: 15.7
+  fat: 1.1
+  fibre: 0.6
+  sugars: 0.2
+  sodium: 125
+  saturatedFat: 0.2
+  transFat: 0
+  cholesterol: 0
+  dailyValues:
+    fat: 1
+    saturatedFat: 1
+    fibre: 2
+    sugars: 0
+    sodium: 5
+  portions:
+    - label: 1 slice
+      values:
+        calories: 85
+        protein: 2.7
+        carbohydrate: 15.7
+        fat: 1.1
+        fibre: 0.6
+        sugars: 0.2
+        sodium: 125
+        cholesterol: 0
+    - label: 2 slices
+      values:
+        calories: 170
+        protein: 5.3
+        carbohydrate: 31.5
+        fat: 2.2
+        fibre: 1.2
+        sugars: 0.3
+        sodium: 250
+        cholesterol: 0
+    - label: Entire loaf
+      values:
+        calories: 1188
+        protein: 37.4
+        carbohydrate: 220.5
+        fat: 15.2
+        fibre: 8.1
+        sugars: 2.4
+        sodium: 1752
+        cholesterol: 0
 ---
 
 1. **Mix the wet ingredients.** In a large bowl, combine the warm water, yeast, honey, and olive oil. Stir until combined.
