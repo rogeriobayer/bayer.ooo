@@ -79,9 +79,9 @@ test('category chips work with the keyboard and cards omit loaf sizes', async ({
 });
 
 const rusticTranslations = [
-  { language: 'en', slug: 'rustic-bread', title: 'Rustic Bread', ingredients: 'Ingredients', method: 'Method', yield: '2 loaves', flour: '600 g bread flour (4 cups)' },
-  { language: 'pt', slug: 'pao-rustico', title: 'Pão rústico', ingredients: 'Ingredientes', method: 'Modo de preparo', yield: '2 pães', flour: '600 g de farinha de trigo para pão (4 xícaras)' },
-  { language: 'fr', slug: 'pain-rustique', title: 'Pain rustique', ingredients: 'Ingrédients', method: 'Préparation', yield: '2 pains', flour: '600 g de farine à pain (4 tasses)' },
+  { language: 'en', slug: 'rustic-bread', title: 'Rustic Bread - Ciabatta style', ingredients: 'Ingredients', method: 'Method', yield: '2 loaves', flour: '600 g bread flour (4 cups)' },
+  { language: 'pt', slug: 'pao-rustico', title: 'Pão rústico - Estilo ciabatta', ingredients: 'Ingredientes', method: 'Modo de preparo', yield: '2 pães', flour: '600 g de farinha de trigo para pão (4 xícaras)' },
+  { language: 'fr', slug: 'pain-rustique', title: 'Pain rustique - Style ciabatta', ingredients: 'Ingrédients', method: 'Préparation', yield: '2 pains', flour: '600 g de farine à pain (4 tasses)' },
 ];
 
 for (const recipe of rusticTranslations) {
@@ -103,7 +103,8 @@ for (const recipe of rusticTranslations) {
     await expect(method).toContainText('230°C (450°F)');
     await expect(method).toContainText(/22[– à]+25/);
     await expect(article.getByText(recipe.yield, { exact: true })).toBeVisible();
-    await expect(article.locator('#nutrition-title')).toHaveCount(0);
+    await expect(article.locator('#nutrition-title')).toBeVisible();
+    await expect(article.locator('table')).toBeVisible();
     const photo = article.getByRole('img');
     await expect(photo).toHaveAttribute('alt', /.+/);
     await expect.poll(() => photo.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0)).toBe(true);
@@ -115,14 +116,14 @@ for (const recipe of rusticTranslations) {
     expect(schema).toMatchObject({ name: recipe.title, inLanguage: recipe.language, recipeYield: recipe.yield });
     expect(schema.recipeIngredient).toHaveLength(6);
     expect(schema.image).toEqual(['https://bayer.ooo/images/recipes/rustic-bread/loaves.webp']);
-    expect(schema).not.toHaveProperty('nutrition');
+    expect(schema.nutrition).toMatchObject({ '@type': 'NutritionInformation', calories: '85 calories', proteinContent: '2.7 g', sodiumContent: '125 mg' });
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   });
 }
 
 test('rustic bread opens from its card, switches localized slugs and returns to the index', async ({ page }) => {
   await page.goto('/recipes');
-  await page.getByRole('link').filter({ has: page.getByRole('heading', { name: 'Rustic Bread', exact: true }) }).click();
+  await page.getByRole('link').filter({ has: page.getByRole('heading', { name: 'Rustic Bread - Ciabatta style', exact: true }) }).click();
   await expect(page).toHaveURL(/\/recipes\/rustic-bread$/);
   for (const recipe of [rusticTranslations[1], rusticTranslations[2], rusticTranslations[0]]) {
     await page.getByRole('button', { name: `Change language to ${recipe.language}` }).click();
