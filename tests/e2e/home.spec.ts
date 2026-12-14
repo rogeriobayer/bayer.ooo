@@ -168,7 +168,8 @@ test.describe('Home Page', () => {
     });
 
     test('should render current location section', async ({ page }) => {
-        const locationEyebrow = page.getByText(t(defaultLanguage, 'location.eyebrow'), {
+        const location = page.locator('section#location');
+        const locationEyebrow = location.getByText(t(defaultLanguage, 'location.eyebrow'), {
             exact: true,
         });
         const locationParts = t(defaultLanguage, 'location.city')
@@ -179,7 +180,7 @@ test.describe('Home Page', () => {
         await expect(locationEyebrow).toBeVisible();
 
         for (const part of locationParts) {
-            await expect(page.getByText(new RegExp(escapeRegExp(part)))).toBeVisible();
+            await expect(location.getByText(new RegExp(escapeRegExp(part)))).toBeVisible();
         }
     });
 

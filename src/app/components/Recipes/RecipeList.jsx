@@ -13,12 +13,13 @@ export default function RecipeList({ recipes, categories }) {
   const filtered = recipes.filter(recipe => !category || getRecipeTranslation(recipe, currentLanguage).categories.includes(category));
 
   return <>
-    {available.length > 0 && <div className="mb-10">
-      <label htmlFor="recipe-category" className="block text-sm text-muted mb-2">{t('recipes.category')}</label>
-      <select id="recipe-category" value={category} onChange={event => setCategory(event.target.value)} className="select border-base-300 bg-base-100 w-full sm:w-64">
-        <option value="">{t('recipes.all')}</option>
-        {available.map(item => <option key={item.id} value={item.id}>{getRecipeCategoryTitle(item.id, currentLanguage, categories)}</option>)}
-      </select>
+    {available.length > 0 && <div role="group" aria-label={t('recipes.category')} className="flex flex-wrap gap-2 mb-10">
+      {[{ id: '', title: t('recipes.all') }, ...available.map(item => ({ id: item.id, title: getRecipeCategoryTitle(item.id, currentLanguage, categories) }))].map(item =>
+        <button key={item.id} type="button" aria-pressed={category === item.id} onClick={() => setCategory(item.id)}
+          className={`rounded-full border px-4 py-2 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${category === item.id ? 'border-base-content bg-base-content text-base-100' : 'border-base-300 bg-base-100 text-secondary hover:border-base-content hover:text-base-content'}`}>
+          {item.title}
+        </button>
+      )}
     </div>}
     {filtered.length === 0 ? <p className="py-16 text-muted text-center border-y border-base-300/30">{t('recipes.empty')}</p> :
       <div className="grid gap-8 sm:grid-cols-2">{filtered.map(recipe => {
@@ -30,7 +31,7 @@ export default function RecipeList({ recipes, categories }) {
             <p className="text-xs uppercase tracking-widest text-muted mb-3">{item.categories.map(id => getRecipeCategoryTitle(id, item.lang, categories)).join(' · ')}</p>
             <h2 className="text-2xl font-heading text-base-content group-hover:text-primary transition-colors mb-3">{item.title}</h2>
             <p className="text-secondary leading-relaxed mb-4">{item.excerpt}</p>
-            <p className="text-sm text-muted">{totalTime !== null && <>{t('recipes.totalTime')}: {totalTime} min · </>}{item.servings}</p>
+            {totalTime !== null && <p className="text-sm text-muted">{t('recipes.totalTime')}: {totalTime} min</p>}
           </Link>
         </article>;
       })}</div>}

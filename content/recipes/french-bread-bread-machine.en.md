@@ -3,7 +3,7 @@ id: french-bread-bread-machine
 title: French Bread – Bread Machine
 slug: french-bread-bread-machine
 excerpt: A dark-crusted bread-machine loaf with all-purpose flour, whole-wheat flour, eggs and soy milk powder.
-servings: 1 loaf (900 g setting)
+servings: 1 loaf
 coverAlt: Golden bread-machine loaf cooling on a plate
 timeNote: Allow 5–10 minutes for the yeast sponge. The full French Bread cycle duration depends on your bread machine; cool the loaf before slicing.
 ingredients:
@@ -70,25 +70,7 @@ nutrition:
         fibre: 25
         sugars: 15.4
         sodium: 3680
-  ingredientCalories:
-    - ingredient: All-purpose flour (250 g)
-      calories: 910
-    - ingredient: Whole-wheat flour (120 g)
-      calories: 408
-    - ingredient: Olive oil
-      calories: 179
-    - ingredient: 2 eggs
-      calories: 144
-    - ingredient: Sugar
-      calories: 50
-    - ingredient: Bulk Barn soy milk powder
-      calories: 48
-    - ingredient: Yeast
-      calories: 23
-    - ingredient: Salt and water
-      calories: 0
-  ingredientNote: Ingredient estimates sum to 1,762 kcal; the estimated loaf total is 1,780 kcal. Values are approximate.
-ingredientNote: This recipe uses [Bulk Barn Soy Milk Powder](https://www.bulkbarn.ca/en/Products/All/Soy-Milk-Powder-1229). Bulk Barn is a Canadian retailer; see its [store locator](https://www.bulkbarn.ca/store_selector/en/). If you are in the US or elsewhere and cannot find it, use a comparable soy milk powder or another protein-rich powder suitable for baking. Substitutes absorb water differently, so check the dough consistency. Nutrition estimates apply to the ingredients listed.
+ingredientNote: This recipe uses [Bulk Barn Soy Milk Powder](https://www.bulkbarn.ca/en/Products/All/Soy-Milk-Powder-1229). Bulk Barn is a Canadian retailer; see its [store locator](https://www.bulkbarn.ca/store_selector/en/). If you are in the US or elsewhere and cannot find it, use a comparable soy milk powder or another protein-rich powder suitable for baking.
 ---
 
 ## 1. Prepare the yeast sponge
@@ -111,6 +93,8 @@ Add the ingredients to the bread pan in the following order:
 
 ![A small piece of bread dough stretched between fingers during kneading](/images/recipes/french-bread/dough.webp)
 
+Aim for a soft, supple dough that feels slightly tacky and stretches between your fingers. This is the consistency to look for during kneading for a well-risen loaf.
+
 ## 3. Set the bread machine
 
 | Setting | Selection |
@@ -124,5 +108,3 @@ Add the ingredients to the bread pan in the following order:
 Start the bread machine. Once the cycle is complete, remove the bread from the pan and allow it to cool on a wire rack before slicing.
 
 ![The sliced loaf showing its crumb and dark crust](/images/recipes/french-bread/sliced.webp)
-
-**Note:** Resting the sponge for 5–10 minutes and adding the sugar to the sponge are preparation recommendations. The ingredient quantities and machine settings above reflect this version of the recipe.

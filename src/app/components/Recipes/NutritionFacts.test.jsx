@@ -18,13 +18,12 @@ describe('Nutrition facts from the published bread recipe', () => {
     expect(screen.queryByText('100 g')).not.toBeInTheDocument();
     expect(screen.queryByText('50 g')).not.toBeInTheDocument();
   });
-  it('renders the ingredient breakdown, estimate note and real zero values', () => {
+  it('omits the removed breakdown and estimate text while preserving real zero values', () => {
     render(<NutritionFacts nutrition={{ ...bread.translations.en.nutrition, dailyValues: { transFat: 0 } }} />);
-    expect(screen.getByText('910 kcal')).toBeInTheDocument();
-    expect(screen.getByText('0 kcal')).toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: 'Calories by ingredient' })).not.toBeInTheDocument();
     expect(screen.getByText('0 g')).toBeInTheDocument();
     expect(screen.getByText('0%')).toBeInTheDocument();
-    expect(screen.getByText(/Ingredient estimates sum to 1,762/)).toBeInTheDocument();
+    expect(screen.queryByText(/Estimated nutritional information/)).not.toBeInTheDocument();
   });
   it('localizes labels and numbers for Portuguese and French', () => {
     const { rerender } = render(<NutritionFacts nutrition={bread.translations.pt.nutrition} lang="pt" />);
