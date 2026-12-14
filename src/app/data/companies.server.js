@@ -1,5 +1,14 @@
 export const companiesList = [
   {
+    name: "Intercap Inc.",
+    logo: "/intercap.svg",
+    url: "https://www.linkedin.com/company/27112082/",
+    description: "Intercap is a merchant bank focused on building successful and enduring companies.",
+    code: "intercap",
+    color: "#000000",
+    darkInvert: true,
+  },
+  {
     name: "Ruby Labs",
     logo: "/rubylabs.svg",
     url: "",

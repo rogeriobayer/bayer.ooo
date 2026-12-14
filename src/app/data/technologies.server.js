@@ -1,5 +1,11 @@
 export const technologiesList = [
   {
+    name: "AWS",
+    logo: "/aws.svg",
+    code: "aws",
+    color: "#ff9900",
+  },
+  {
     name: "Vue",
     logo: "/vue.svg",
     code: "vue",

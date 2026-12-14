@@ -264,6 +264,22 @@ collections:
           - { name: "companyCode", label: "Código da Empresa", widget: "string" }
           - { name: "startDate", label: "Data Início", widget: "string" }
           - { name: "endDate", label: "Data Fim", widget: "string", required: false }
+          - name: "employmentType"
+            label: "Tipo de Contrato"
+            widget: "object"
+            required: false
+            fields:
+              - { name: "pt", label: "Português", widget: "string", required: false }
+              - { name: "en", label: "English", widget: "string", required: false }
+              - { name: "fr", label: "Français", widget: "string", required: false }
+          - name: "location"
+            label: "Localização"
+            widget: "object"
+            required: false
+            fields:
+              - { name: "pt", label: "Português", widget: "string", required: false }
+              - { name: "en", label: "English", widget: "string", required: false }
+              - { name: "fr", label: "Français", widget: "string", required: false }
           - { name: "technologies", label: "Tecnologias", widget: "list" }
           - name: "description"
             label: "Descrição"
