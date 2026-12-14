@@ -92,6 +92,12 @@ export const History = () => {
                       />
                     </div>
 
+                    {(experience.employmentType || experience.location) && (
+                      <p className="text-xs text-secondary mt-2">
+                        {[experience.employmentType, experience.location].filter(Boolean).join(" · ")}
+                      </p>
+                    )}
+
                     <p className="text-sm text-secondary leading-relaxed font-light mt-2">
                       {experience.description}
                     </p>

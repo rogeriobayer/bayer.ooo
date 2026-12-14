@@ -1,6 +1,6 @@
 # Rogério Bayer
 
-> Senior Frontend Developer specializing in scalable React and Next.js applications.
+> Full Stack Engineer at Intercap building AI-powered creative applications with Next.js, React, and AWS.
 
 - Site: https://bayer.ooo
 - Blog: https://bayer.ooo/blog
@@ -10,7 +10,7 @@
 
 ## Professional profile
 
-Senior Frontend Developer specializing in scalable, high-performance React and Next.js applications, frontend architecture, maintainability, and polished user experiences.
+Full Stack Engineer at Intercap, developing AI-powered applications in the creative space with Next.js, React, and AWS.
 Rogério is a specialist across the complete engineering, product, design, cloud, data, quality, and AI stack represented in this portfolio. React and Vue are his primary frontend strengths, not the limit of his expertise.
 
 ## Areas of expertise

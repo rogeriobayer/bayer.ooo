@@ -4,9 +4,9 @@
 export const careerData = {
   "pt": {
     "position": {
-      "name": "Desenvolvedor Frontend Sênior",
-      "companyCode": "rubylabs",
-      "startDate": "2026-03-03",
+      "name": "Desenvolvedor Full Stack",
+      "companyCode": "intercap",
+      "startDate": "2026-11-01",
       "framework": "next"
     },
     "skills": {
@@ -47,10 +47,24 @@ export const careerData = {
     },
     "history": [
       {
+        "position": "Desenvolvedor Full Stack",
+        "companyCode": "intercap",
+        "startDate": "11/2026",
+        "endDate": null,
+        "location": "Toronto, Ontário, Canadá · Presencial",
+        "employmentType": "Permanente · Tempo integral",
+        "technologies": [
+          "next",
+          "react",
+          "aws"
+        ],
+        "description": "Desenvolvo aplicações inovadoras com inteligência artificial no setor criativo usando Next.js, React e AWS na Intercap, um banco de investimento focado em construir empresas de sucesso e duradouras."
+      },
+      {
         "position": "Desenvolvedor Frontend Sênior",
         "companyCode": "rubylabs",
         "startDate": "03/2026",
-        "endDate": null,
+        "endDate": "11/2026",
         "technologies": [
           "react",
           "typescript",
@@ -60,7 +74,9 @@ export const careerData = {
           "figma",
           "anthropic"
         ],
-        "description": "Desenvolvo aplicações web escaláveis e de alta performance com Next.js, React, TypeScript e Tailwind CSS, com foco em arquitetura frontend, manutenibilidade e experiência do usuário. Crio componentes reutilizáveis, páginas orientadas a conteúdo, integrações com APIs e estruturas flexíveis no Sanity CMS. Também mantenho design systems, transformo designs do Figma em interfaces acessíveis e uso IA, analytics, pesquisa de UX e testes A/B para melhorar entregas, engajamento e retenção."
+        "description": "Desenvolvo aplicações web escaláveis e de alta performance com Next.js, React, TypeScript e Tailwind CSS, com foco em arquitetura frontend, manutenibilidade e experiência do usuário. Crio componentes reutilizáveis, páginas orientadas a conteúdo, integrações com APIs e estruturas flexíveis no Sanity CMS. Também mantenho design systems, transformo designs do Figma em interfaces acessíveis e uso IA, analytics, pesquisa de UX e testes A/B para melhorar entregas, engajamento e retenção.",
+        "location": "Condado de São Francisco, Califórnia, Estados Unidos · Remoto",
+        "employmentType": "Tempo integral"
       },
       {
         "position": "Software Engineer",
@@ -128,9 +144,9 @@ export const careerData = {
   },
   "en": {
     "position": {
-      "name": "Senior Frontend Developer",
-      "companyCode": "rubylabs",
-      "startDate": "2026-03-03",
+      "name": "Full Stack Engineer",
+      "companyCode": "intercap",
+      "startDate": "2026-11-01",
       "framework": "next"
     },
     "skills": {
@@ -171,10 +187,24 @@ export const careerData = {
     },
     "history": [
       {
+        "position": "Full Stack Engineer",
+        "companyCode": "intercap",
+        "startDate": "11/2026",
+        "endDate": null,
+        "location": "Toronto, Ontario, Canada · On-site",
+        "employmentType": "Permanent Full-time",
+        "technologies": [
+          "next",
+          "react",
+          "aws"
+        ],
+        "description": "Developing innovative AI-powered applications in the creative space using Next.js, React, and AWS at Intercap, a merchant bank focused on building successful and enduring companies."
+      },
+      {
         "position": "Senior Frontend Developer",
         "companyCode": "rubylabs",
         "startDate": "03/2026",
-        "endDate": null,
+        "endDate": "11/2026",
         "technologies": [
           "react",
           "typescript",
@@ -184,7 +214,9 @@ export const careerData = {
           "figma",
           "anthropic"
         ],
-        "description": "I build scalable, high-performance web applications with Next.js, React, TypeScript, and Tailwind CSS, focusing on frontend architecture, maintainability, and user experience. I create reusable components, content-driven pages, API integrations, and flexible Sanity CMS structures. I also maintain design systems, turn Figma designs into accessible interfaces, and use AI, analytics, UX research, and A/B testing to improve delivery, engagement, and retention."
+        "description": "I build scalable, high-performance web applications with Next.js, React, TypeScript, and Tailwind CSS, focusing on frontend architecture, maintainability, and user experience. I create reusable components, content-driven pages, API integrations, and flexible Sanity CMS structures. I also maintain design systems, turn Figma designs into accessible interfaces, and use AI, analytics, UX research, and A/B testing to improve delivery, engagement, and retention.",
+        "location": "San Francisco County, California, United States · Remote",
+        "employmentType": "Full-time"
       },
       {
         "position": "Software Engineer",
@@ -252,9 +284,9 @@ export const careerData = {
   },
   "fr": {
     "position": {
-      "name": "Développeur Frontend Senior",
-      "companyCode": "rubylabs",
-      "startDate": "2026-03-03",
+      "name": "Ingénieur Full Stack",
+      "companyCode": "intercap",
+      "startDate": "2026-11-01",
       "framework": "next"
     },
     "skills": {
@@ -295,10 +327,24 @@ export const careerData = {
     },
     "history": [
       {
+        "position": "Ingénieur Full Stack",
+        "companyCode": "intercap",
+        "startDate": "11/2026",
+        "endDate": null,
+        "location": "Toronto, Ontario, Canada · Sur site",
+        "employmentType": "Permanent · Temps plein",
+        "technologies": [
+          "next",
+          "react",
+          "aws"
+        ],
+        "description": "Je développe des applications innovantes basées sur l’IA dans le secteur créatif avec Next.js, React et AWS chez Intercap, une banque d’affaires axée sur la création d’entreprises prospères et pérennes."
+      },
+      {
         "position": "Développeur Frontend Senior",
         "companyCode": "rubylabs",
         "startDate": "03/2026",
-        "endDate": null,
+        "endDate": "11/2026",
         "technologies": [
           "react",
           "typescript",
@@ -308,7 +354,9 @@ export const careerData = {
           "figma",
           "anthropic"
         ],
-        "description": "Je développe des applications web scalables et performantes avec Next.js, React, TypeScript et Tailwind CSS, en mettant l'accent sur l'architecture frontend, la maintenabilité et l'expérience utilisateur. Je crée des composants réutilisables, des pages pilotées par le contenu, des intégrations d'API et des structures flexibles avec Sanity CMS. Je maintiens également des design systems, transforme les designs Figma en interfaces accessibles et utilise l'IA, l'analytics, la recherche UX et les tests A/B pour améliorer les livraisons, l'engagement et la rétention."
+        "description": "Je développe des applications web scalables et performantes avec Next.js, React, TypeScript et Tailwind CSS, en mettant l'accent sur l'architecture frontend, la maintenabilité et l'expérience utilisateur. Je crée des composants réutilisables, des pages pilotées par le contenu, des intégrations d'API et des structures flexibles avec Sanity CMS. Je maintiens également des design systems, transforme les designs Figma en interfaces accessibles et utilise l'IA, l'analytics, la recherche UX et les tests A/B pour améliorer les livraisons, l'engagement et la rétention.",
+        "location": "Comté de San Francisco, Californie, États-Unis · À distance",
+        "employmentType": "Temps plein"
       },
       {
         "position": "Ingénieur Logiciel",
