@@ -3,7 +3,7 @@ id: french-bread-bread-machine
 title: Pão francês na máquina de pão
 slug: pao-frances-maquina-de-pao
 excerpt: Pão de casca escura feito na máquina, com farinha de trigo branca, farinha integral, ovos e leite de soja em pó.
-servings: 1 pão (configuração de 900 g)
+servings: 1 pão
 coverAlt: Pão dourado feito na máquina esfriando em um prato
 timeNote: Reserve de 5 a 10 minutos para a esponja de fermento. A duração completa do ciclo Pão Francês depende da sua máquina; deixe o pão esfriar antes de fatiar.
 ingredients:
@@ -70,25 +70,7 @@ nutrition:
         fibre: 25
         sugars: 15.4
         sodium: 3680
-  ingredientCalories:
-    - ingredient: Farinha de trigo de uso geral (250 g)
-      calories: 910
-    - ingredient: Farinha de trigo integral (120 g)
-      calories: 408
-    - ingredient: Azeite
-      calories: 179
-    - ingredient: 2 ovos
-      calories: 144
-    - ingredient: Açúcar
-      calories: 50
-    - ingredient: Leite de soja em pó Bulk Barn
-      calories: 48
-    - ingredient: Fermento
-      calories: 23
-    - ingredient: Sal e água
-      calories: 0
-  ingredientNote: As estimativas por ingrediente somam 1.762 kcal; a estimativa do pão inteiro é de 1.780 kcal. Os valores são aproximados.
-ingredientNote: Esta receita usa [leite de soja em pó Bulk Barn](https://www.bulkbarn.ca/en/Products/All/Soy-Milk-Powder-1229). A Bulk Barn é uma rede canadense; consulte o [localizador de lojas](https://www.bulkbarn.ca/store_selector/en/). Se você está nos EUA ou em outro país e não encontra esse produto, use um leite de soja em pó semelhante ou outro pó rico em proteína adequado para panificação. Substituições podem alterar a absorção de água; observe a consistência da massa. As estimativas nutricionais se referem aos ingredientes listados.
+ingredientNote: Esta receita usa [leite de soja em pó Bulk Barn](https://www.bulkbarn.ca/en/Products/All/Soy-Milk-Powder-1229). A Bulk Barn é uma rede canadense; consulte o [localizador de lojas](https://www.bulkbarn.ca/store_selector/en/). Se você está nos EUA ou em outro país e não encontra esse produto, use um leite de soja em pó semelhante ou outro pó rico em proteína adequado para panificação.
 ---
 
 ## 1. Prepare a esponja de fermento
@@ -111,6 +93,8 @@ Adicione os ingredientes à forma da máquina nesta ordem:
 
 ![Um pequeno pedaço de massa de pão esticado entre os dedos durante a sova](/images/recipes/french-bread/dough.webp)
 
+Procure uma massa macia e elástica, levemente pegajosa ao toque, que se estique entre os dedos. Esse é o ponto desejado durante a sova para um pão bem crescido.
+
 ## 3. Configure a máquina de pão
 
 | Configuração | Seleção |
@@ -124,5 +108,3 @@ Adicione os ingredientes à forma da máquina nesta ordem:
 Ligue a máquina de pão. Quando o ciclo terminar, retire o pão da forma e deixe esfriar sobre uma grade antes de fatiar.
 
 ![O pão fatiado mostrando o miolo e a casca escura](/images/recipes/french-bread/sliced.webp)
-
-**Observação:** Descansar a esponja por 5 a 10 minutos e adicionar o açúcar à esponja são recomendações de preparo. As quantidades dos ingredientes e as configurações da máquina acima correspondem a esta versão da receita.
