@@ -1,5 +1,17 @@
 export const technologiesList = [
   {
+    name: "Prompt Engineering",
+    logo: "/prompt-engineering.svg",
+    code: "prompt-engineering",
+    color: "#147D92",
+  },
+  {
+    name: "AI Image Models",
+    logo: "/ai-image-models.svg",
+    code: "ai-image-models",
+    color: "#B85B28",
+  },
+  {
     name: "AWS",
     logo: "/aws.svg",
     code: "aws",
