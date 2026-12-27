@@ -1,0 +1,4 @@
+---
+title: Bebidas
+slug: drinks
+---

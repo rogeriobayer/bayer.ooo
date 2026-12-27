@@ -37,6 +37,8 @@ export function getNutritionPortions(nutrition) {
   return [
     { label: nutrition.servingLabel, values },
     ...(nutrition.servingSize != null ? [{ label: '100 g', values: scale(100 / nutrition.servingSize) }] : []),
-    { labelKey: 'entireLoaf', values: scale(nutrition.servingsPerLoaf) },
+    nutrition.servingsPerBatch != null
+      ? { labelKey: 'entireBatch', values: scale(nutrition.servingsPerBatch) }
+      : { labelKey: 'entireLoaf', values: scale(nutrition.servingsPerLoaf) },
   ];
 }

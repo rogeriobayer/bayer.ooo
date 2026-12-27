@@ -18,6 +18,7 @@
         "lockFileMaintenance"
       ],
       "automerge": true,
+      "platformAutomerge": false,
       "automergeType": "pr",
       "automergeStrategy": "squash"
     },

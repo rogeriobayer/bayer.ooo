@@ -60,9 +60,8 @@ jobs:
 
       - name: Run security audit
         id: audit
-        # Existing advisories must not block incremental dependency fixes.
-        # Main, scheduled, and manual audits still fail so the backlog stays visible.
-        continue-on-error: ${{ github.event_name == 'pull_request' }}
+        # Dependency updates must pass the same audit before and after merge.
+        continue-on-error: ${{ github.event_name == 'pull_request' && !startsWith(github.head_ref, 'renovate/') && github.event.pull_request.user.login != 'renovate[bot]' }}
         shell: bash
         run: npm run security:audit 2>&1 | tee "$RUNNER_TEMP/security-audit.txt"
 
@@ -74,7 +73,7 @@ jobs:
           {
             echo '### Dependency security audit'
             echo "Audit result: $AUDIT_OUTCOME."
-            echo 'PR audits are advisory so dependencies and security fixes can land incrementally.'
+            echo 'Audits block Renovate PRs and are advisory for other PRs.'
             echo 'Main, daily, and manual audits remain strict. See the audit step and report artifact for details.'
           } >> "$GITHUB_STEP_SUMMARY"
 

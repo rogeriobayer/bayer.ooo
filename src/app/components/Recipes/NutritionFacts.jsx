@@ -5,6 +5,7 @@ export default function NutritionFacts({ nutrition, lang = 'en' }) {
   if (!nutrition) return null;
   const t = key => translations[lang]?.[`nutrition.${key}`] || translations.en[`nutrition.${key}`];
   const format = value => formatNutritionValue(value, lang);
+  const countKey = nutrition.servingsPerBatch != null ? 'servingsPerBatch' : 'servingsPerLoaf';
   const serving = getNutritionServing(nutrition, lang);
   const fields = Object.entries(nutritionFields).filter(([key]) => key !== 'calories' && typeof nutrition[key] === 'number');
   const columns = getNutritionPortions(nutrition);
@@ -13,7 +14,7 @@ export default function NutritionFacts({ nutrition, lang = 'en' }) {
     <div className="max-w-md border-2 border-current p-5 text-base-content">
       <h2 id="nutrition-title" className="text-3xl font-heading font-bold leading-none mb-2">{t('title')}</h2>
       <p className="text-sm">{t('per')} {serving}</p>
-      <p className="text-sm mt-1">{format(nutrition.servingsPerLoaf)} {t('servingsPerLoaf')}</p>
+      <p className="text-sm mt-1">{format(nutrition[countKey])} {t(countKey)}</p>
       <div className="flex items-baseline justify-between gap-3 border-t-8 border-current mt-3 pt-2 pb-1">
         <span className="font-bold text-xl">{t('calories')}</span>
         <span className="text-4xl font-bold tabular-nums">{format(nutrition.calories)}</span>
