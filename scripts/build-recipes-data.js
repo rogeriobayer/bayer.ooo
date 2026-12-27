@@ -43,7 +43,9 @@ function buildRecipesData(root = process.cwd()) {
       const invalid = reason => { throw new Error(`${file}: invalid nutrition: ${reason}`); };
       if (typeof nutrition !== 'object' || Array.isArray(nutrition)) invalid('expected an object');
       if (typeof nutrition.servingLabel !== 'string' || !nutrition.servingLabel.trim()) invalid('servingLabel is required');
-      for (const key of ['servingSize', 'servingsPerLoaf']) {
+      if (nutrition.servingsPerBatch != null && nutrition.servingsPerLoaf != null) invalid('choose one serving count');
+      const countKey = nutrition.servingsPerBatch != null ? 'servingsPerBatch' : 'servingsPerLoaf';
+      for (const key of ['servingSize', countKey]) {
         if (key === 'servingSize' && nutrition[key] == null) continue;
         if (!Number.isFinite(nutrition[key]) || nutrition[key] <= 0) invalid(`${key} must be greater than zero`);
       }

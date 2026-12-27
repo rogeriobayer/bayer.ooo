@@ -80,7 +80,7 @@ the YAML parser and content model without starting Next.js.
 ## Nutrition facts
 
 The optional `nutrition` object contains amounts **per serving**. `servingLabel`
-(e.g. `1 slice`), `servingsPerLoaf` and `calories` are required. Use the optional
+(e.g. `1 slice`), `servingsPerLoaf` or `servingsPerBatch`, and `calories` are required. Use the optional
 `servingNote` for a fraction such as `1/14 of loaf`; `servingSize` is optional and
 must only contain a known weight in grams. Do not infer the slice weight from a
 bread machine's loaf-size setting. Omit `prepTime`/`cookTime` when the machine's
@@ -108,3 +108,12 @@ The root `ingredientNote` supports Markdown links and substitution guidance.
 The same optional nutrition data is also rendered into Recipe JSON-LD using
 [Schema.org NutritionInformation](https://schema.org/NutritionInformation).
 Missing durations and nutrient amounts are omitted from structured data.
+
+## Hot spiced apple cider
+
+The 1 L recipe uses half a 2 L jug from Metro. Estimate four 250 mL mugs using
+[Farm Boy Sweet Apple Cider](https://www.farmboy.ca/products/farm-boy-sweet-apple-cider-2-l/)
+as a comparable Canadian label. The estimate assumes no evaporation or nutrient
+transfer from the strained fruit and spices. It excludes optional sweeteners and
+garnishes. Scale the label by two for 500 mL and four for 1 L. Sugars use the
+Canadian 100 g daily value. Photos are in `public/images/recipes/hot-apple-cider/`.

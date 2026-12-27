@@ -63,14 +63,16 @@ test('category chips work with the keyboard and cards omit loaf sizes', async ({
   await expect(all).toHaveAttribute('aria-pressed', 'true');
   await expect(page.getByRole('combobox')).toHaveCount(0);
   const cards = page.locator('main article');
-  await expect(cards).toHaveCount(2);
+  const cider = cards.filter({ hasText: 'Hot Spiced Apple Cider' });
+  await expect(cider).toBeVisible();
   await expect(cards.filter({ hasText: 'French Bread – Bread Machine' })).not.toContainText(/900\s*g|1 loaf/);
   await expect(cards.filter({ hasText: 'Rustic Bread' })).not.toContainText('2 loaves');
   await baking.focus();
   await page.keyboard.press('Enter');
   await expect(baking).toHaveAttribute('aria-pressed', 'true');
   await expect(all).toHaveAttribute('aria-pressed', 'false');
-  await expect(cards).toHaveCount(2);
+  await expect(cider).toHaveCount(0);
+  await expect(cards.filter({ hasText: 'Rustic Bread' })).toBeVisible();
   await all.focus();
   await page.keyboard.press('Space');
   await expect(all).toHaveAttribute('aria-pressed', 'true');
@@ -131,5 +133,21 @@ test('rustic bread opens from its card, switches localized slugs and returns to 
   }
   await page.getByRole('link', { name: '← All recipes', exact: true }).click();
   await expect(page).toHaveURL(/\/recipes$/);
-  await expect(page.locator('main article')).toHaveCount(2);
+  await expect(page.getByRole('heading', { name: 'Hot Spiced Apple Cider' })).toBeVisible();
+});
+
+test('hot cider uses batch nutrition and localized drink pages', async ({ page }) => {
+  await page.goto('/recipes');
+  await page.getByRole('button', { name: 'Drinks', exact: true }).click();
+  await expect(page.getByRole('heading', { name: /Rustic Bread/ })).toHaveCount(0);
+  await page.getByRole('heading', { name: 'Hot Spiced Apple Cider' }).click();
+  const article = page.locator('main article');
+  await expect(article).toContainText('4 servings per batch');
+  for (const [lang, slug] of [['en', 'hot-apple-cider'], ['pt', 'apple-cider-quente'], ['fr', 'jus-de-pomme-chaud-aux-epices']]) {
+    if (lang !== 'en') await page.getByRole('button', { name: 'Change language to ' + lang }).click();
+    await expect(page).toHaveURL(new RegExp('/recipes/' + slug + '$'));
+    await expect(article).toContainText('Metro');
+    await expect(article.locator('img')).toHaveCount(2);
+    await expect(article.locator('table')).toContainText('456');
+  }
 });

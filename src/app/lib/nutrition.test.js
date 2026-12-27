@@ -13,6 +13,17 @@ describe('Nutrition and recipe metadata', () => {
     expect(columns[2].values.calories).toBe(1780);
     expect(getNutritionServing(nutrition)).toBe('1 slice (1/14 of loaf)');
   });
+  it('compares cider by volume and scales a batch without loaf labels', () => {
+    const cider = recipes.find(recipe => recipe.id === 'hot-apple-cider');
+    for (const lang of ['en', 'pt', 'fr']) {
+      const facts = cider.translations[lang].nutrition;
+      expect(facts.servingsPerBatch).toBe(4);
+      expect(getNutritionPortions(facts).map(column => column.values.calories)).toEqual([114, 228, 456]);
+      expect(getNutritionPortions({ ...facts, portions: undefined }).at(-1)).toMatchObject({
+        labelKey: 'entireBatch', values: { calories: 456 },
+      });
+    }
+  });
   it('can scale a known weight when explicit comparisons are not supplied', () => {
     const columns = getNutritionPortions({ servingLabel: '1 slice', servingSize: 50, servingsPerLoaf: 18, calories: 135, fat: 2.3 });
     expect(columns[1].values.fat).toBe(4.6);
